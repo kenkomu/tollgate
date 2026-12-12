@@ -8,6 +8,12 @@ Tollgate puts the constraint somewhere the agent cannot reach: **in a contract, 
 
 ---
 
+## Benchmark: what can a hijacked agent still lose?
+
+`pnpm bench` runs a fooled agent against a plain wallet and against Tollgate on a local chain,
+and counts the money that leaves. It needs no keys and no money. Spending limits bound the loss
+but do not remove it. Results, method and limitations: [agent/src/bench](agent/src/bench/README.md).
+
 ## The claim, precisely
 
 > An agent whose key has been **fully compromised** still cannot spend outside its policy.
@@ -129,3 +135,7 @@ is **0**, as it must be at every point in time.
 Hackathon MVP. Testnet only, unaudited, and holding no real money by design.
 
 The architecture is deliberately forward-compatible: `PolicyEngine`'s checks are written to become the body of an [ERC-6900](https://erc6900.io) module once Circle ships its session-key module, at which point the allowance wrapper falls away and the same audited logic validates userOps directly.
+
+## Licence
+
+[MIT](LICENSE)
