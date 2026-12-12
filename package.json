@@ -23,7 +23,8 @@
     "typecheck": "pnpm -r typecheck",
     "test": "pnpm -r test",
     "test:all": "pnpm contracts:test && pnpm typecheck && pnpm test",
-    "attack": "pnpm --filter @tollgate/agent attack"
+    "attack": "pnpm --filter @tollgate/agent attack",
+    "bench": "pnpm --filter @tollgate/agent bench"
   },
   "devDependencies": {
     "typescript": "~6.0.3",
